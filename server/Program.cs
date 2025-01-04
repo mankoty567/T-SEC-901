@@ -1,4 +1,5 @@
 using Models;
+using Controllers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,24 +21,11 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
 
-app.MapGet("/product", () =>
-{
 
-    return "Ok !";
-})
-.WithName("GetWeatherForecast")
-.WithOpenApi();
+/*app.Services.AddControllers()
+.WithName("UserDataCollector")
+.WithOpenApi();*/
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}

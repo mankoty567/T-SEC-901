@@ -9,22 +9,24 @@ public class UserData
     [BsonRepresentation(BsonType.ObjectId)]
     public string? Id { get; set; }
 
-    public string[] privateKeys { get; set; } = null!;
+    public string MacAdress { get; set; }
 
-    public string[] logins { get; set; } = null!;
+    public string[] PrivateKeys { get; set; } = null!;
 
-    public string[] passwords { get; set; } = null!;
+    public string[] Logins { get; set; } = null!;
 
-    public string[] mails { get; set; } = null!;
+    public object Passwords { get; set; } = null!;
 
-    public string[] phones { get; set; } = null!;
+    public string[] Mails { get; set; } = null!;
 
-    public string[] bankdata { get; set; } = null!;
+    public string[] Phones { get; set; } = null!;
+
+    public string[] BankInformations { get; set; } = null!;
 
 
-    public string[] files { get; set; } = null!;
+    public string[] Files { get; set; } = null!;
 
 
-    public string[] others { get; set; } = null!;
+    public string[] Others { get; set; } = null!;
 
 }

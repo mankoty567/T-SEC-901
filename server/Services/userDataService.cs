@@ -9,16 +9,16 @@ public class UserDataService
     private readonly IMongoCollection<UserData> _userDataCollection;
 
     public UserDataService(
-        IOptions<UserDataDatabaseSettings> bookStoreDatabaseSettings)
+        IOptions<UserDataDatabaseSettings> userStoreDatabaseSettings)
     {
         var mongoClient = new MongoClient(
-            bookStoreDatabaseSettings.Value.ConnectionString);
+            userStoreDatabaseSettings.Value.ConnectionString);
 
         var mongoDatabase = mongoClient.GetDatabase(
-            bookStoreDatabaseSettings.Value.DatabaseName);
+            userStoreDatabaseSettings.Value.DatabaseName);
 
         _userDataCollection = mongoDatabase.GetCollection<UserData>(
-            bookStoreDatabaseSettings.Value.BooksCollectionName);
+            userStoreDatabaseSettings.Value.BooksCollectionName);
     }
 
     public async Task<List<UserData>> GetAsync() =>
