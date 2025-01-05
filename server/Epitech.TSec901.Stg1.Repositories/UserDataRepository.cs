@@ -1,0 +1,62 @@
+﻿using Epitech.TSec901.Stg1.Domain;
+using Epitech.TSec901.Stg1.Repositories.Config;
+using Microsoft.Extensions.Options;
+using MongoDB.Driver;
+
+namespace Epitech.TSec901.Stg1.Repositories
+{
+    public class UserDataRepository : IUserDataRepository
+    {
+        private readonly IMongoCollection<UserData> _collection;
+
+        public UserDataRepository(IOptions<UserDataDbSettings> config)
+        {
+            var client = new MongoClient(config.Value.ConnectionString);
+            var database = client.GetDatabase(config.Value.Database);
+
+            _collection = database.GetCollection<UserData>(config.Value.Collection);
+        }
+
+
+        // Creating a new user
+        public async Task CreateUserDataAsync(UserData userData)
+        {
+            if (userData == null) throw new ArgumentException(nameof(userData));
+            await _collection.InsertOneAsync(userData).ConfigureAwait(false);
+        }
+
+        // Retrieving a user by his ID
+        public async Task<UserData> GetUserDataByIdAsync(string id)
+        {
+            var filter = Builders<UserData>.Filter.Eq(u => u.Id, id);
+            return await _collection.Find(filter).FirstOrDefaultAsync().ConfigureAwait(false);
+        }
+
+        // Recovering all users
+        public async Task<IEnumerable<UserData>> GetAllUserDataAsync()
+        {
+            return await _collection.Find(_ => true).ToListAsync().ConfigureAwait(false);
+        }
+
+        // Updating a user's information
+        public async Task<bool> UpdateUserDataAsync(UserData userData)
+        {
+            if (userData == null) throw new ArgumentNullException(nameof(userData));
+
+            var filter = Builders<UserData>.Filter.Eq(u => u.Id, userData.Id);
+            var result = await _collection.ReplaceOneAsync(filter, userData).ConfigureAwait(false);
+
+            return result.IsAcknowledged && result.ModifiedCount > 0;
+        }
+
+        // Deleting a user by ID
+        public async Task<bool> DeleteUserDataByIdAsync(string id)
+        {
+            var filter = Builders<UserData>.Filter.Eq(u => u.Id, id);
+            var result = await _collection.DeleteOneAsync(filter).ConfigureAwait(false);
+
+            return result.IsAcknowledged && result.DeletedCount > 0;
+        }
+    }
+
+}
