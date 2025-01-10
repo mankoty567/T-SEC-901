@@ -23,7 +23,7 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.services.api.loadbalancer.server.port=8080"
-      - "traefik.http.routers.api.rule=PathPrefix(`/`)"
+      - "traefik.http.routers.api.rule=Host(`malware.localhost`)"
       - "traefik.http.routers.api.entrypoints=apisecure"
       - "traefik.http.routers.api.tls=true"
 
@@ -52,10 +52,6 @@ services:
       - debug
     networks:
       - malvare-network
-    #labels:
-    #  - "traefik.enable=true"
-    #  - "traefik.http.routers.api.rule=Host(`mongo.debug`)"
-    #  - "traefik.http.services.api.loadbalancer.server.port=8081"
 
 networks:
   malvare-network:
