@@ -11,7 +11,7 @@ namespace Epitech.TSec901.Stg1.Repositories
 
         public UserDataRepository(IOptions<UserDataDbSettings> config)
         {
-            var client = new MongoClient(config.Value.ConnectionString);
+            var client = new MongoClient("mongodb://" + Environment.GetEnvironmentVariable("MONGODB_ROOT_USERNAME") + ":" + Environment.GetEnvironmentVariable("MONGODB_ROOT_PASSWORD") + "@mongo:27017");
             var database = client.GetDatabase(config.Value.Database);
 
             _collection = database.GetCollection<UserData>(config.Value.Collection);

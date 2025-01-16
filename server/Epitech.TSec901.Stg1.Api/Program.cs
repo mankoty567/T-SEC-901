@@ -16,15 +16,6 @@ builder.Services.AddScoped<IUserDataRepository, UserDataRepository>();
 // Configure MongoDB to use the Standard representation for GUIDs
 BsonSerializer.RegisterSerializer(new GuidSerializer(BsonType.Binary));
 
-var mongoConfig = builder.Configuration.GetSection(nameof(UserDataDbSettings)).Get<UserDataDbSettings>();
-var mongoSettings = MongoClientSettings.FromConnectionString(mongoConfig.ConnectionString);
-mongoSettings.ClusterConfigurator = cb => cb.Subscribe<CommandStartedEvent>(e =>
-{
-    Console.WriteLine($"MongoDB Command: {e.CommandName} - {e.Command.ToJson()}");
-});
-var client = new MongoClient(mongoSettings);
-
-
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
