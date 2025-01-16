@@ -33,8 +33,11 @@ services:
   mongo:
     image: mongo
     restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_ROOT_PASSWORD}
     ports:
-      - "27017:27017" # Exposition du port MongoDB
+      - "27017:27017"
     networks:
       - malvare-network
 
