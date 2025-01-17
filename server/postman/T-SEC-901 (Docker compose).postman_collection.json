@@ -7,7 +7,7 @@
 	},
 	"item": [
 		{
-			"name": "GetAllUserDatas",
+			"name": "Get all user data",
 			"request": {
 				"method": "GET",
 				"header": [],
@@ -24,7 +24,25 @@
 			"response": []
 		},
 		{
-			"name": "CreateUserData",
+			"name": "Get user data by mac address",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{API_URL_DOCKER}}/UserData/{{MacAddress}}",
+					"host": [
+						"{{API_URL_DOCKER}}"
+					],
+					"path": [
+						"UserData",
+						"{{MacAddress}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create user data",
 			"request": {
 				"method": "POST",
 				"header": [],
@@ -50,50 +68,7 @@
 			"response": []
 		},
 		{
-			"name": "GetUserData",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "{{API_URL_DOCKER}}/UserData/123e4567-e89b-12d3-a456-426614174000",
-					"host": [
-						"{{API_URL_DOCKER}}"
-					],
-					"path": [
-						"UserData",
-						"123e4567-e89b-12d3-a456-426614174000"
-					],
-					"query": [
-						{
-							"key": "",
-							"value": "",
-							"disabled": true
-						}
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "New Request",
-			"request": {
-				"method": "DELETE",
-				"header": [],
-				"url": {
-					"raw": "{{API_URL_DOCKER}}/UserData/677b0223e620328a49036d91",
-					"host": [
-						"{{API_URL_DOCKER}}"
-					],
-					"path": [
-						"UserData",
-						"677b0223e620328a49036d91"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "New Request",
+			"name": "Replace existing user data",
 			"request": {
 				"method": "PUT",
 				"header": [],
@@ -107,13 +82,31 @@
 					}
 				},
 				"url": {
-					"raw": "{{API_URL_DOCKER}}/UserData/3fa85f64-5717-4562-b3fc-2c963f66afa6",
+					"raw": "{{API_URL_DOCKER}}/UserData/{{MacAddress}}",
 					"host": [
 						"{{API_URL_DOCKER}}"
 					],
 					"path": [
 						"UserData",
-						"3fa85f64-5717-4562-b3fc-2c963f66afa6"
+						"{{MacAddress}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete user data by mac address",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{API_URL_DOCKER}}/UserData/{{MacAddress}}",
+					"host": [
+						"{{API_URL_DOCKER}}"
+					],
+					"path": [
+						"UserData",
+						"{{MacAddress}}"
 					]
 				}
 			},
