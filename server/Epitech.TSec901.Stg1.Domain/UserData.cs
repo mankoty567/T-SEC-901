@@ -9,7 +9,6 @@ namespace Epitech.TSec901.Stg1.Domain
         [BsonRepresentation(BsonType.ObjectId)]
         public string Id { get; set; }
         /// <summary>
-        /// <summary>
         /// MAC address of the target device.
         /// </summary>
         public string MacAddress { get; set; } = string.Empty;
