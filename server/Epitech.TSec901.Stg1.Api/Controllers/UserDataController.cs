@@ -57,18 +57,18 @@ namespace Epitech.TSec901.Stg1.Api.Controllers
             }
         }
 
-        // GET: api/UserData/{id}
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetUserDataById(string id)
+        // GET: api/UserData/{macAddress}
+        [HttpGet("{macAddress}")]
+        public async Task<IActionResult> GetUserDataByMac(string macAddress)
         {
             try
             {
-                var userData = await _repository.GetUserDataByIdAsync(id).ConfigureAwait(false);
+                var userData = await _repository.GetUserDataByMacAsync(macAddress).ConfigureAwait(false);
                 return Ok(userData);
             }
             catch (Exception ex)
             {
-                const string SAFE_ERROR_MESSAGE = "Error while processing request to find user data by ID!";
+                const string SAFE_ERROR_MESSAGE = "Error while processing request to find user data by Mac address!";
                 return ErrorResponse(ex, SAFE_ERROR_MESSAGE);
             }
         }
@@ -107,13 +107,13 @@ namespace Epitech.TSec901.Stg1.Api.Controllers
             }
         }
 
-        // PUT: api/UserData/{id}
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateUserData(string id, [FromBody] UserData userData)
+        // PUT: api/UserData/{MacAddress}
+        [HttpPut("{MacAddress}")]
+        public async Task<IActionResult> UpdateUserData(string MacAddress, [FromBody] UserData userData)
         {
-            if (userData == null || id != userData.Id)
+            if (userData == null || MacAddress != userData.MacAddress)
             {
-                _logger.LogWarning("Invalid request data: {Id}", id);
+                _logger.LogWarning("Invalid request data: {MacAddress}", MacAddress);
                 return BadRequest(new BaseResponse
                 {
                     Message = "Invalid request data"
@@ -139,7 +139,7 @@ namespace Epitech.TSec901.Stg1.Api.Controllers
             }
             catch (InvalidOperationException ex)
             {
-                _logger.LogWarning(ex, "Client made a bad request: {Id}", id);
+                _logger.LogWarning(ex, "Client made a bad request: {MacAddress}", MacAddress);
                 return BadRequest(new BaseResponse
                 {
                     Message = ex.Message
@@ -157,13 +157,13 @@ namespace Epitech.TSec901.Stg1.Api.Controllers
             }
         }
 
-        // DELETE: api/UserData/{id}
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteUserData(string id)
+        // DELETE: api/UserData/{MacAddress}
+        [HttpDelete("{MacAddress}")]
+        public async Task<IActionResult> DeleteUserData(string MacAddress)
         {
             try
             {
-                var result = await _repository.DeleteUserDataByIdAsync(id).ConfigureAwait(false);
+                var result = await _repository.DeleteUserDataByMacAsync(MacAddress).ConfigureAwait(false);
 
                 if (result)
                 {

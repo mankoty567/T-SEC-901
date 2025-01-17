@@ -8,13 +8,13 @@ namespace Epitech.TSec901.Stg1.Repositories
         Task CreateUserDataAsync(UserData userData);
 
         // Read
-        Task<UserData> GetUserDataByIdAsync(string id);
+        Task<UserData> GetUserDataByMacAsync(string MacAddress);
         Task<IEnumerable<UserData>> GetAllUserDataAsync();
 
         // Update
         Task<bool> UpdateUserDataAsync(UserData userData);
 
         // Delete
-        Task<bool> DeleteUserDataByIdAsync(string id);
+        Task<bool> DeleteUserDataByMacAsync(string MacAddress);
     }
 }

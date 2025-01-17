@@ -25,10 +25,10 @@ namespace Epitech.TSec901.Stg1.Repositories
             await _collection.InsertOneAsync(userData).ConfigureAwait(false);
         }
 
-        // Retrieving a user by his ID
-        public async Task<UserData> GetUserDataByIdAsync(string id)
+        // Retrieving a user by his MacAdress
+        public async Task<UserData> GetUserDataByMacAsync(string MacAddress)
         {
-            var filter = Builders<UserData>.Filter.Eq(u => u.Id, id);
+            var filter = Builders<UserData>.Filter.Eq(u => u.MacAddress, MacAddress);
             return await _collection.Find(filter).FirstOrDefaultAsync().ConfigureAwait(false);
         }
 
@@ -43,16 +43,16 @@ namespace Epitech.TSec901.Stg1.Repositories
         {
             if (userData == null) throw new ArgumentNullException(nameof(userData));
 
-            var filter = Builders<UserData>.Filter.Eq(u => u.Id, userData.Id);
+            var filter = Builders<UserData>.Filter.Eq(u => u.MacAddress, userData.MacAddress);
             var result = await _collection.ReplaceOneAsync(filter, userData).ConfigureAwait(false);
 
             return result.IsAcknowledged && result.ModifiedCount > 0;
         }
 
-        // Deleting a user by ID
-        public async Task<bool> DeleteUserDataByIdAsync(string id)
+        // Deleting a user by MacAddress
+        public async Task<bool> DeleteUserDataByMacAsync(string MacAddress)
         {
-            var filter = Builders<UserData>.Filter.Eq(u => u.Id, id);
+            var filter = Builders<UserData>.Filter.Eq(u => u.MacAddress, MacAddress);
             var result = await _collection.DeleteOneAsync(filter).ConfigureAwait(false);
 
             return result.IsAcknowledged && result.DeletedCount > 0;
