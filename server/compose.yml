@@ -12,7 +12,9 @@ services:
       - "./certs:/certs"
       - "./traefik.yaml:/etc/traefik/traefik.yaml"
     networks:
-      - malvare-network
+      malvare-network:
+        aliases:
+          - google.localhost
 
   server:
     build:
@@ -26,7 +28,7 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.services.api.loadbalancer.server.port=8080"
-      - "traefik.http.routers.api.rule=Host(`malware.localhost`)"
+      - "traefik.http.routers.api.rule=Host(`google.localhost`)"
       - "traefik.http.routers.api.entrypoints=apisecure"
       - "traefik.http.routers.api.tls=true"
 
