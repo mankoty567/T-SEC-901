@@ -1,12 +1,14 @@
 # T-SEC-901-STG_1
 
-This is a project for Epitech, that aims to create a malware on a windows target. 
+This is a project for Epitech, that aims to create a malware. This virus aim machines running on windows system, like windows 10 or windows 7.
 
 ## Repository structure
 
-This project is separated between an hosted server that recieve any informations. The second one is a malware installed on the target machine.
+This project is separated between an hosted server and an application :
+- The [first folder](./malware/README.md) named "malware" contains the virus source code. It aim to gather information about user, and send it from HTTP.
+- The [second folder](./server/README.md), named "server", is a server hosted behind a docker compose. It stores information from user (login, password, keypressed, ..).
 
-```
+```txt
 malware/
 ├─ ...
 server/
