@@ -46,6 +46,7 @@ Then you have everything in hand. Happy hacking !
 ## Quick start up (no docker)
 
 **Be sure to have the dotnet cli installed before starting up.**
+**Be sure to have a mongoDB instance runnable and reachable too.**
 
 To execute this project, you need two commands : 
 ```Bash
