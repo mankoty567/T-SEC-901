@@ -1,0 +1,6 @@
+@Epitech.TSec901.Stg1.Api_HostAddress = http://localhost:5207
+
+GET {{Epitech.TSec901.Stg1.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
