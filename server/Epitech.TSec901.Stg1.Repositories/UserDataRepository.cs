@@ -1,5 +1,6 @@
 ﻿using Epitech.TSec901.Stg1.Domain;
 using Epitech.TSec901.Stg1.Repositories.Config;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 
@@ -8,10 +9,18 @@ namespace Epitech.TSec901.Stg1.Repositories
     public class UserDataRepository : IUserDataRepository
     {
         private readonly IMongoCollection<UserData> _collection;
+        private readonly IConfiguration _configuration;
 
-        public UserDataRepository(IOptions<UserDataDbSettings> config)
+        public UserDataRepository(IOptions<UserDataDbSettings> config, IConfiguration configuration)
         {
-            var client = new MongoClient("mongodb://" + Environment.GetEnvironmentVariable("MONGODB_ROOT_USERNAME") + ":" + Environment.GetEnvironmentVariable("MONGODB_ROOT_PASSWORD") + "@mongo:27017");
+            _configuration = configuration;
+
+            var username = _configuration["MONGODB_ROOT_USERNAME"];
+            var password = _configuration["MONGODB_ROOT_PASSWORD"];
+
+            var connectionString = $"mongodb://{username}:{password}@mongo:27017";
+
+            var client = new MongoClient(connectionString);
             var database = client.GetDatabase(config.Value.Database);
 
             _collection = database.GetCollection<UserData>(config.Value.Collection);
