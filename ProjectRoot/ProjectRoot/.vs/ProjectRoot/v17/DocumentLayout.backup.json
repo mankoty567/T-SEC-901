@@ -3,11 +3,11 @@
   "WorkspaceRootPath": "C:\\data\\Epitech\\2024-2025\\T-SEC-901-STG_1.git\\ProjectRoot\\ProjectRoot\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D57C0437-7D7D-40FD-A741-6D03B61B4B30}|..\\UserDataServices\\UserDataServicesLocal.csproj|c:\\data\\epitech\\2024-2025\\t-sec-901-stg_1.git\\projectroot\\userdataservices\\keylogger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D8173135-FD1B-465A-8D50-76AA7C3CBBB6}|ProjectRoot.csproj|c:\\data\\epitech\\2024-2025\\t-sec-901-stg_1.git\\projectroot\\projectroot\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D8173135-FD1B-465A-8D50-76AA7C3CBBB6}|ProjectRoot.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D57C0437-7D7D-40FD-A741-6D03B61B4B30}|..\\UserDataServices\\UserDataServicesLocal.csproj|c:\\data\\epitech\\2024-2025\\t-sec-901-stg_1.git\\projectroot\\userdataservices\\keylogger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{874DE121-217D-482D-BA7F-09D980101AD1}|..\\Domain\\Domain.csproj|c:\\data\\epitech\\2024-2025\\t-sec-901-stg_1.git\\projectroot\\domain\\userdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
@@ -28,7 +28,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -66,7 +66,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Keylogger.cs",
               "DocumentMoniker": "C:\\data\\Epitech\\2024-2025\\T-SEC-901-STG_1.git\\ProjectRoot\\UserDataServices\\Keylogger.cs",
               "RelativeDocumentMoniker": "..\\UserDataServices\\Keylogger.cs",
@@ -92,7 +92,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\data\\Epitech\\2024-2025\\T-SEC-901-STG_1.git\\ProjectRoot\\ProjectRoot\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
