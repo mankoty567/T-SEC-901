@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "6p4iC6yvegg=",
+  "success": true,
+  "projectFilePath": "C:\\data\\Epitech\\2024-2025\\T-SEC-901-STG_1.git\\ProjectRoot\\ProjectRoot\\ProjectRoot.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ngbam\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.21.0\\microsoft.visualstudio.azure.containers.tools.targets.1.21.0.nupkg.sha512",
+    "C:\\Users\\ngbam\\.nuget\\packages\\mongodb.bson\\3.1.0\\mongodb.bson.3.1.0.nupkg.sha512",
+    "C:\\Users\\ngbam\\.nuget\\packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.13.0.3.nupkg.sha512",
+    "C:\\Users\\ngbam\\.nuget\\packages\\system.memory\\4.5.5\\system.memory.4.5.5.nupkg.sha512",
+    "C:\\Users\\ngbam\\.nuget\\packages\\system.runtime.compilerservices.unsafe\\5.0.0\\system.runtime.compilerservices.unsafe.5.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

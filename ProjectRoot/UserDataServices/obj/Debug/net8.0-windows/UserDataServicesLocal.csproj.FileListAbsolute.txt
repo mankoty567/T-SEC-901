@@ -1,0 +1,12 @@
+C:\data\Epitech\2024-2025\T-SEC-901-STG_1.git\ProjectRoot\UserDataServices\bin\Debug\net8.0-windows\UserDataServicesLocal.deps.json
+C:\data\Epitech\2024-2025\T-SEC-901-STG_1.git\ProjectRoot\UserDataServices\bin\Debug\net8.0-windows\UserDataServicesLocal.dll
+C:\data\Epitech\2024-2025\T-SEC-901-STG_1.git\ProjectRoot\UserDataServices\bin\Debug\net8.0-windows\UserDataServicesLocal.pdb
+C:\data\Epitech\2024-2025\T-SEC-901-STG_1.git\ProjectRoot\UserDataServices\obj\Debug\net8.0-windows\UserDataServicesLocal.GeneratedMSBuildEditorConfig.editorconfig
+C:\data\Epitech\2024-2025\T-SEC-901-STG_1.git\ProjectRoot\UserDataServices\obj\Debug\net8.0-windows\UserDataServicesLocal.AssemblyInfoInputs.cache
+C:\data\Epitech\2024-2025\T-SEC-901-STG_1.git\ProjectRoot\UserDataServices\obj\Debug\net8.0-windows\UserDataServicesLocal.AssemblyInfo.cs
+C:\data\Epitech\2024-2025\T-SEC-901-STG_1.git\ProjectRoot\UserDataServices\obj\Debug\net8.0-windows\UserDataServicesLocal.csproj.CoreCompileInputs.cache
+C:\data\Epitech\2024-2025\T-SEC-901-STG_1.git\ProjectRoot\UserDataServices\obj\Debug\net8.0-windows\UserDataServicesLocal.sourcelink.json
+C:\data\Epitech\2024-2025\T-SEC-901-STG_1.git\ProjectRoot\UserDataServices\obj\Debug\net8.0-windows\UserDataServicesLocal.dll
+C:\data\Epitech\2024-2025\T-SEC-901-STG_1.git\ProjectRoot\UserDataServices\obj\Debug\net8.0-windows\refint\UserDataServicesLocal.dll
+C:\data\Epitech\2024-2025\T-SEC-901-STG_1.git\ProjectRoot\UserDataServices\obj\Debug\net8.0-windows\UserDataServicesLocal.pdb
+C:\data\Epitech\2024-2025\T-SEC-901-STG_1.git\ProjectRoot\UserDataServices\obj\Debug\net8.0-windows\ref\UserDataServicesLocal.dll
