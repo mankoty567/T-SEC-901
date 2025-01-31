@@ -1,10 +1,10 @@
-﻿using MongoDB.Bson;
+using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 using Newtonsoft.Json;
 
+[JsonObject(MemberSerialization.OptIn)]
 namespace Epitech.TSec901.Stg1.Domain
 {
-    [JsonObject(MemberSerialization.OptIn)]
     public class UserData
     {
         [BsonId]
