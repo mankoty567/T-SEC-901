@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UserDataServicesLocal")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+70f80b555172b838f8d9b0ef42a8365f4b740a6d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+72e9ce0eb36f10ad3c11aa698baea902caa6b081")]
 [assembly: System.Reflection.AssemblyProductAttribute("UserDataServicesLocal")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UserDataServicesLocal")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

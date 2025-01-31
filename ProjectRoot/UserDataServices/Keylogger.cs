@@ -28,8 +28,6 @@ namespace UserDataServicesLocal
 
         public List<string> GetKeyloggerDataList()
         {
-            Console.WriteLine("Démarrage du keylogger...");
-
             // Liste pour stocker les touches pressées
             List<string> loggedKeys = new List<string>();
 
